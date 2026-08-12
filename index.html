@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Younes | Video Editor</title>
+<meta name="description" content="Younes | Video Editor — Freelance video editor specializing in Reels, Vlogs, Gaming Videos, YouTube Content and all types of video editing.">
+<meta name="keywords" content="Younes Video Editor, freelance video editor, reels editing, gaming video editor, YouTube video editing, Morocco editor">
+<meta name="author" content="Younes | Video Editor">
+
+<style>
+:root{
+  --green:#355E3B;
+  --green-dark:#17351f;
+  --green-light:#eaf0e8;
+  --cream:#f7f7f3;
+  --white:#ffffff;
+  --black:#08100b;
+  --muted:#69716b;
+  --line:rgba(8,16,11,.12);
+  --radius:24px;
+  --max:1240px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:var(--cream);
+  color:var(--black);
+  line-height:1.5;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(var(--max),calc(100% - 56px));margin:auto}
+
+/* NAV */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(247,247,243,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-weight:900;
+  letter-spacing:-.03em;
+}
+.logo{
+  width:43px;height:43px;
+  border-radius:14px;
+  background:var(--black);
+  display:grid;
+  place-items:center;
+  box-shadow:0 12px 30px rgba(8,16,11,.15);
+}
+.logo svg{width:25px;height:25px}
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:27px;
+  font-size:13px;
+  font-weight:750;
+}
+.nav-links a{transition:.25s}
+.nav-links a:hover{color:var(--green)}
+.nav-cta{
+  background:var(--black);
+  color:#fff;
+  padding:12px 18px;
+  border-radius:999px;
+}
+.menu-toggle{display:none}
+
+/* HERO */
+.hero{
+  min-height:calc(100vh - 76px);
+  display:grid;
+  align-items:center;
+  padding:70px 0 80px;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+}
+.avail{
+  width:max-content;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 13px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:#fff;
+  color:#4d564f;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.pulse{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 0 6px rgba(53,94,59,.10);
+}
+h1{
+  margin:25px 0 24px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(58px,7.2vw,104px);
+  line-height:.88;
+  letter-spacing:-.065em;
+}
+h1 em{
+  color:var(--green);
+  font-style:italic;
+}
+.hero-sub{
+  max-width:590px;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.7;
+  margin:0 0 30px;
+}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  min-height:50px;
+  padding:0 20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:850;
+  transition:.3s ease;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 15px 35px rgba(53,94,59,.20);
+}
+.btn-secondary{
+  background:#fff;
+  border:1px solid var(--line);
+}
+
+/* PORTRAIT */
+.hero-visual{
+  min-height:650px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.green-circle{
+  position:absolute;
+  width:min(610px,48vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--green);
+}
+.photo-ring{
+  position:absolute;
+  width:min(570px,45vw);
+  aspect-ratio:1;
+  border:2px solid rgba(255,255,255,.78);
+  border-radius:50%;
+  z-index:4;
+}
+.portrait{
+  position:relative;
+  z-index:3;
+  width:min(610px,49vw);
+  height:min(610px,49vw);
+  object-fit:cover;
+  object-position:center;
+  border-radius:50%;
+  filter:drop-shadow(0 30px 35px rgba(0,0,0,.20));
+  animation:portraitIn .9s ease both;
+}
+@keyframes portraitIn{
+  from{opacity:0;transform:scale(.86) translateY(25px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.float{
+  position:absolute;
+  z-index:10;
+  background:#fff;
+  color:var(--black);
+  padding:12px 17px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.12em;
+  box-shadow:0 18px 45px rgba(0,0,0,.12);
+}
+.float:before{
+  content:"";
+  display:inline-block;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  margin-right:7px;
+}
+.float-rec{top:10%;right:2%}
+.float-cut{bottom:18%;left:0}
+.float-play{bottom:6%;right:13%}
+
+/* SECTIONS */
+section{padding:105px 0}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:42px;
+}
+.kicker{
+  margin:0 0 9px;
+  color:var(--green);
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+h2{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(46px,5.5vw,76px);
+  line-height:.92;
+  letter-spacing:-.055em;
+}
+.section-desc{
+  max-width:420px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+/* WORK */
+#best-work{background:#fff}
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.video-card{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  transition:.35s ease;
+}
+.video-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 25px 55px rgba(8,16,11,.10);
+}
+.video-frame{
+  aspect-ratio:16/9;
+  background:#101610;
+}
+.video-frame iframe{
+  width:100%;height:100%;
+  border:0;display:block;
+}
+.card-body{padding:20px}
+.card-body h3{margin:3px 0 8px;font-size:20px}
+.card-body p{margin:0;color:var(--muted);font-size:14px}
+.card-body a{
+  display:inline-block;
+  margin-top:15px;
+  color:var(--green);
+  font-size:13px;
+  font-weight:850;
+}
+
+/* REELS */
+#reels{background:var(--cream)}
+.reels-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.reel{
+  position:relative;
+  display:block;
+  aspect-ratio:9/16;
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--green-dark);
+  transition:.4s cubic-bezier(.2,.8,.2,1);
+}
+.reel:hover{
+  transform:translateY(-10px);
+  box-shadow:0 30px 65px rgba(8,16,11,.20);
+}
+.reel-bg{
+  position:absolute;
+  inset:0;
+  transition:.6s ease;
+}
+.reel:hover .reel-bg{transform:scale(1.07)}
+.r1{background:
+  radial-gradient(circle at 50% 20%,#75977b 0,#355E3B 28%,#142018 65%,#050806 100%)}
+.r2{background:
+  radial-gradient(circle at 75% 25%,#87a58b 0,#355E3B 27%,#142018 62%,#050806 100%)}
+.r3{background:
+  radial-gradient(circle at 30% 28%,#789b7d 0,#355E3B 25%,#101a13 63%,#040705 100%)}
+.r4{background:
+  radial-gradient(circle at 55% 22%,#86a68a 0,#355E3B 30%,#15221a 63%,#050806 100%)}
+.reel-bg:before{
+  content:"";
+  position:absolute;
+  inset:-30%;
+  background:repeating-linear-gradient(
+    125deg,
+    rgba(255,255,255,.055) 0,
+    rgba(255,255,255,.055) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+  transform:rotate(9deg);
+}
+.reel-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.15),transparent 35%,rgba(0,0,0,.86));
+}
+.reel-top{
+  position:absolute;
+  top:18px;left:18px;right:18px;
+  display:flex;
+  justify-content:space-between;
+  color:#fff;
+  z-index:3;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.13em;
+}
+.reel-number{
+  position:absolute;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  color:rgba(255,255,255,.09);
+  font-size:170px;
+  font-weight:950;
+  line-height:1;
+}
+.reel-play{
+  position:absolute;
+  z-index:5;
+  left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  width:68px;height:68px;
+  border-radius:50%;
+  background:#fff;
+  color:var(--black);
+  display:grid;
+  place-items:center;
+  padding-left:3px;
+  box-shadow:0 20px 45px rgba(0,0,0,.25);
+  transition:.3s;
+}
+.reel:hover .reel-play{transform:translate(-50%,-50%) scale(1.12)}
+.reel-bottom{
+  position:absolute;
+  z-index:5;
+  left:18px;right:18px;bottom:18px;
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  color:#fff;
+}
+.reel-bottom strong{font-size:13px}
+.reel-view{
+  background:#fff;
+  color:var(--black);
+  padding:9px 12px;
+  border-radius:999px;
+  font-size:8px;
+  font-weight:950;
+}
+
+/* BEFORE AFTER */
+#before-after{background:#fff}
+.ba-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.ba-card{
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  background:var(--cream);
+}
+.ba-visual{
+  aspect-ratio:16/9;
+  position:relative;
+  overflow:hidden;
+  background:var(--green-dark);
+}
+.ba-half{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:900;
+  letter-spacing:.1em;
+  font-size:12px;
+}
+.ba-raw{
+  background:linear-gradient(135deg,#111,#333);
+}
+.ba-final{
+  background:linear-gradient(135deg,#355E3B,#89a68c);
+  clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%);
+}
+.ba-line{
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  width:2px;background:#fff;
+}
+.ba-body{padding:20px}
+.ba-body h3{margin:0 0 7px}
+.ba-body p{margin:0;color:var(--muted);font-size:14px}
+.ba-body a{display:inline-block;margin-top:14px;color:var(--green);font-weight:850;font-size:13px}
+
+/* SERVICES */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
+.service{
+  padding:22px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:#fff;
+  transition:.3s;
+}
+.service:hover{transform:translateY(-6px)}
+.service-num{
+  width:38px;height:38px;
+  border-radius:12px;
+  background:var(--green);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:22px;
+}
+.service h3{margin:0 0 9px;font-size:18px}
+.service p{margin:0;color:var(--muted);font-size:13px}
+
+/* TOOLS / ABOUT */
+.tools{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:45px;
+}
+.tool{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  padding:22px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+}
+.tool-icon{
+  width:52px;height:52px;
+  border-radius:15px;
+  background:var(--green);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:950;
+}
+.tool h3{margin:0 0 4px}
+.tool p{margin:0;color:var(--muted);font-size:13px}
+.about-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:18px;
+}
+.about-card{
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:#fff;
+}
+.about-card p{color:var(--muted);line-height:1.75}
+.language-lines{display:grid;gap:8px;margin-top:20px;color:#4f5851;font-size:14px}
+.availability{
+  background:var(--green);
+  color:#fff;
+}
+.availability .kicker{color:#d9eadb}
+.availability p{color:rgba(255,255,255,.78)}
+.availability .btn{
+  background:#fff;
+  color:var(--black);
+  margin-top:14px;
+}
+
+/* CONTACT */
+#contact{background:var(--black);color:#fff}
+.contact-box{
+  padding:50px;
+  border-radius:30px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(53,94,59,.55),transparent 35%),
+    #0c150f;
+  border:1px solid rgba(255,255,255,.10);
+}
+.contact-box .kicker{color:#8fb697}
+.contact-box h2{max-width:700px}
+.contact-box p{color:#aeb8b0;max-width:620px}
+.contact-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.contact-buttons .btn-primary{background:#fff;color:var(--black)}
+.contact-buttons .btn-secondary{
+  color:#fff;
+  background:rgba(255,255,255,.06);
+  border-color:rgba(255,255,255,.16);
+}
+
+/* FOOTER */
+footer{
+  background:var(--black);
+  border-top:1px solid rgba(255,255,255,.09);
+  padding:28px 0 35px;
+  color:#8e9991;
+  text-align:center;
+  font-size:12px;
+}
+footer strong{color:#fff}
+
+/* MOBILE */
+@media(max-width:1050px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-content{text-align:center}
+  .avail{margin:auto}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .cta-row{justify-content:center}
+  .hero-visual{min-height:600px}
+  .green-circle,.portrait{width:min(600px,75vw);height:min(600px,75vw)}
+  .photo-ring{width:min(560px,70vw)}
+  .reels-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .container{width:min(100% - 30px,var(--max))}
+  .nav-inner{min-height:68px}
+  .menu-toggle{
+    display:block;
+    border:1px solid var(--line);
+    background:#fff;
+    padding:10px 13px;
+    border-radius:12px;
+    font-weight:800;
+  }
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:68px;left:15px;right:15px;
+    padding:10px;
+    background:rgba(247,247,243,.98);
+    border:1px solid var(--line);
+    border-radius:18px;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px}
+  .hero{padding-top:45px}
+  .hero-visual{min-height:430px}
+  .green-circle,.portrait{width:88vw;height:88vw}
+  .photo-ring{width:84vw}
+  .float{display:none}
+  section{padding:75px 0}
+  .section-head{display:block}
+  .section-desc{margin-top:18px}
+  .video-grid,.ba-grid,.tools{grid-template-columns:1fr}
+  .reels-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .services-grid{grid-template-columns:1fr}
+  .contact-box{padding:28px}
+  .btn{width:100%}
+}
+@media(max-width:430px){
+  h1{font-size:54px}
+  h2{font-size:46px}
+  .reel{border-radius:16px}
+  .reel-number{font-size:105px}
+  .reel-play{width:52px;height:52px}
+  .reel-view{display:none}
+}
+
+/* Added YouTube projects */
+.new-project .video-frame {
+  background: #355E3B;
+}
+.new-project iframe { display:block; width:100%; aspect-ratio:16/9; border:0; }
+@media (max-width: 700px) {
+  .video-grid { grid-template-columns: 1fr !important; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+
+    <a class="brand" href="#home">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#fff"/>
+          <path d="M9 7v10l8-5-8-5Z" fill="#355E3B"/>
+        </svg>
+      </span>
+      <span>Younes</span>
+    </a>
+
+    <button class="menu-toggle" type="button">Menu</button>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#best-work">Work</a>
+      <a href="#reels">Reels</a>
+      <a href="#before-after">Before / After</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="https://wa.me/212702695638" target="_blank" rel="noopener">Let's Talk</a>
+    </nav>
+
+  </div>
+</header>
+
+
+<main id="home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+
+    <div class="hero-content">
+
+      <div class="avail">
+        <span class="pulse"></span>
+        Available for freelance projects
+      </div>
+
+      <h1>
+        Turning Raw<br>
+        Footage Into<br>
+        <em>Stories.</em>
+      </h1>
+
+      <p class="hero-sub">
+        <strong>Younes</strong> — Freelance Video Editor specializing in
+        Reels, Vlogs, Gaming Videos, YouTube Content and all types of
+        video editing.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#best-work">View My Work →</a>
+        <a class="btn btn-secondary" href="#contact">Let's Work Together</a>
+      </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+      <div class="green-circle"></div>
+      <div class="photo-ring"></div>
+
+      <!-- YOUR REAL PHOTO -->
+      <img
+        src="./profile-pic (1).png"
+        class="portrait"
+        alt="Younes - Video Editor"
+      >
+
+      <span class="float float-rec">AVAILABLE</span>
+      <span class="float float-cut">CUT</span>
+      <span class="float float-play">PLAY</span>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BEST WORK -->
+<section id="best-work">
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <p class="kicker">Portfolio</p>
+        <h2>Best Editing Work</h2>
+      </div>
+      <p class="section-desc">
+        A selection of my YouTube editing projects, focused on pacing,
+        structure, sound design and viewer retention. <strong>29 projects available.</strong>
+      </p>
+    </div>
+
+    <div class="video-grid">
+
+      <!-- NEW YOUTUBE PROJECTS -->
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/2o_7AyblGNA" title="YouTube Editing Project 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 01</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/2o_7AyblGNA?si=bXbEFL7JjqgjedYE" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/q-QQ-jaoQwU" title="YouTube Editing Project 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 02</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/q-QQ-jaoQwU?si=dGBnBx4JuPZcyYjq" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/2u_rO9qmq7U" title="YouTube Editing Project 3" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 03</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/2u_rO9qmq7U?si=jCtXubm7-JDDfopU" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/pRUsYcjItoY" title="YouTube Editing Project 4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 04</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/pRUsYcjItoY?si=QDg7Tb349zRnRTMo" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/zWtjFK_Ch6g" title="YouTube Editing Project 5" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 05</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/zWtjFK_Ch6g?si=ZHYbdGKAzl6aq_aQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/bX9mgSzmxiE" title="YouTube Editing Project 6" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 06</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/bX9mgSzmxiE?si=YsV43f6t0IKWM6mY" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/vKi0uugMppY" title="YouTube Editing Project 7" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 07</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/vKi0uugMppY?si=EC64kVAfyGGB1Vfr" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/5XJrknq8xgA" title="YouTube Editing Project 8" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 08</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/5XJrknq8xgA?si=-J52-3BIJ2zsbe3C" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/LhqdnpPVNJs" title="YouTube Editing Project 9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 09</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/LhqdnpPVNJs?si=8mSC7r8dbT6cqxTQ" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/iwqb6wVlpAY" title="YouTube Editing Project 10" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 10</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/iwqb6wVlpAY?si=pzloxhROc4qmr3LO" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/UIiLv4E7vx4" title="YouTube Editing Project 11" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 11</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/UIiLv4E7vx4?si=nGT34k_wOq7pOilW" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Ntcm60vwxCM" title="YouTube Editing Project 12" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 12</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/Ntcm60vwxCM?si=huC5KWnJN8NiOAVy" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/mIZpX056mRo" title="YouTube Editing Project 13" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 13</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/mIZpX056mRo?si=yEGM8LtzLvCxJ16X" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/CuL9xoRrPI4" title="YouTube Editing Project 14" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 14</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/CuL9xoRrPI4?si=YNt0Eu3bUZdmedR4" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+      <article class="video-card new-project">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/WP0UVA-F8PI" title="YouTube Editing Project 15" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">PROJECT 15</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound design and viewer retention.</p>
+          <a href="https://youtu.be/WP0UVA-F8PI?si=3NnCuN6hfNkrKtEs" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </article>
+
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/-lDmhFM7Z98" title="VD1" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD1</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/-lDmhFM7Z98?si=UcOqB5Al_ZI5jfo9" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/XpID6sYsdrc" title="VD2" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD2</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/XpID6sYsdrc?si=jfwKI8RAR_t5ChiE" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/7-Oh09grC34" title="VD3" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD3</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/7-Oh09grC34?si=kBbZYlL8yc6u4dfj" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/9LkLj1ItIuo" title="VD4" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD4</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/9LkLj1ItIuo?si=W1O9L0j3tVUNXGGi" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/J2aS8qPRIDg" title="VD5" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD5</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/J2aS8qPRIDg?si=BTp-mDrw4d085stF" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/64HEw-Eyy8o" title="VD6" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD6</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/64HEw-Eyy8o?si=HnTSE-PQU90wDsQH" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Act_3NsqI9g" title="VD7" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD7</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/Act_3NsqI9g?si=502b_TUw7H17kUnj" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/L_EyrQJkuDg" title="VD8" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD8</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/L_EyrQJkuDg?si=LpxesZGQgFp2OUSR" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/kWsXGLJ06ag" title="VD9" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD9</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/kWsXGLJ06ag?si=zkyhun7SkljYEcc-" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/OBmVbUEIme4" title="VD10" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD10</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/OBmVbUEIme4?si=2rvfM0H7VZaGWFqa" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Rw43q2IDFrc" title="VD11" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD11</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/Rw43q2IDFrc?si=ZOF_gJRitMxUXXYK" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/56mAGTP0Iuk" title="VD12" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD12</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/56mAGTP0Iuk?si=O7wDW94T10n5rfQq" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/kCe12yYbm1E" title="VD13" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD13</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/kCe12yYbm1E?si=RPWuYVFuThAdT4uB" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/pzLcDw9TUE4" title="VD14" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <p class="kicker">VD14</p>
+          <h3>YouTube Editing Project</h3>
+          <p>Professional editing focused on pacing, structure, sound and viewer retention.</p>
+          <a href="https://youtu.be/pzLcDw9TUE4?si=AFN2GJsKlDdOoOc9" target="_blank">Watch on YouTube →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- REELS -->
+<section id="reels">
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <p class="kicker">Short-form</p>
+        <h2>Short Form.<br>That Stops.</h2>
+      </div>
+      <p class="section-desc">
+        My short-form editing work for Instagram, designed around pacing,
+        retention and impact.
+      </p>
+    </div>
+
+    <div class="reels-grid">
+
+      <a class="reel" href="https://www.instagram.com/yns.editor/reel/DUgEzy9DA4S/" target="_blank" rel="noopener">
+        <div class="reel-bg r1"></div>
+        <div class="reel-overlay"></div>
+        <div class="reel-top"><span>INSTAGRAM</span><span>01 / 04</span></div>
+        <div class="reel-number">01</div>
+        <div class="reel-play">▶</div>
+        <div class="reel-bottom"><strong>REEL EDIT</strong><span class="reel-view">VIEW REEL ↗</span></div>
+      </a>
+
+      <a class="reel" href="https://www.instagram.com/yns.editor/reel/DR938w9DLvK/" target="_blank" rel="noopener">
+        <div class="reel-bg r2"></div>
+        <div class="reel-overlay"></div>
+        <div class="reel-top"><span>INSTAGRAM</span><span>02 / 04</span></div>
+        <div class="reel-number">02</div>
+        <div class="reel-play">▶</div>
+        <div class="reel-bottom"><strong>REEL EDIT</strong><span class="reel-view">VIEW REEL ↗</span></div>
+      </a>
+
+      <a class="reel" href="https://www.instagram.com/yns.editor/reel/DO883OijC9O/" target="_blank" rel="noopener">
+        <div class="reel-bg r3"></div>
+        <div class="reel-overlay"></div>
+        <div class="reel-top"><span>INSTAGRAM</span><span>03 / 04</span></div>
+        <div class="reel-number">03</div>
+        <div class="reel-play">▶</div>
+        <div class="reel-bottom"><strong>REEL EDIT</strong><span class="reel-view">VIEW REEL ↗</span></div>
+      </a>
+
+      <a class="reel" href="https://www.instagram.com/yns.editor/reel/DOa7EzJDBDp/" target="_blank" rel="noopener">
+        <div class="reel-bg r4"></div>
+        <div class="reel-overlay"></div>
+        <div class="reel-top"><span>INSTAGRAM</span><span>04 / 04</span></div>
+        <div class="reel-number">04</div>
+        <div class="reel-play">▶</div>
+        <div class="reel-bottom"><strong>REEL EDIT</strong><span class="reel-view">VIEW REEL ↗</span></div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- BEFORE / AFTER -->
+<section id="before-after">
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <p class="kicker">Process</p>
+        <h2>Before & After.</h2>
+      </div>
+      <p class="section-desc">
+        A quick visual representation of how raw footage can be transformed
+        into a polished final edit.
+      </p>
+    </div>
+
+    <div class="ba-grid">
+
+      <article class="ba-card">
+        <div class="ba-visual">
+          <div class="ba-half ba-raw">RAW FOOTAGE</div>
+          <div class="ba-half ba-final">FINAL EDIT</div>
+          <div class="ba-line"></div>
+        </div>
+        <div class="ba-body">
+          <h3>Before / After Reel 1</h3>
+          <p>Raw footage transformed into a polished final edit.</p>
+          <a href="https://www.instagram.com/yns.editor/reel/DNsxTt6WHJG/" target="_blank">Open project →</a>
+        </div>
+      </article>
+
+      <article class="ba-card">
+        <div class="ba-visual">
+          <div class="ba-half ba-raw">RAW FOOTAGE</div>
+          <div class="ba-half ba-final">FINAL EDIT</div>
+          <div class="ba-line"></div>
+        </div>
+        <div class="ba-body">
+          <h3>Before / After Reel 2</h3>
+          <p>Comparison showing pacing, sound design and final polish.</p>
+          <a href="https://www.instagram.com/yns.editor/reel/DOwdfPxgGrT/" target="_blank">Open project →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+
+    <div class="section-head">
+      <div>
+        <p class="kicker">What I do</p>
+        <h2>Video Editing<br>Services.</h2>
+      </div>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service">
+        <div class="service-num">01</div>
+        <h3>Reels & Shorts</h3>
+        <p>Fast, engaging short-form videos with hooks, captions, sound effects and smooth cuts.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-num">02</div>
+        <h3>Gaming</h3>
+        <p>Funny moments, memes, zooms, subtitles, sound effects and YouTube gaming style edits.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-num">03</div>
+        <h3>Vlogs</h3>
+        <p>Clean storytelling, music, pacing, transitions, color correction and subtitles.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-num">04</div>
+        <h3>YouTube</h3>
+        <p>Full YouTube video editing with structure, pacing, cuts, sound design and visual polish.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-num">05</div>
+        <h3>All Types</h3>
+        <p>Flexible editing for different content styles and client needs.</p>
+      </article>
+
+    </div>
+
+    <div class="section-head" style="margin-top:70px">
+      <div>
+        <p class="kicker">Software</p>
+        <h2>Tools I Use.</h2>
+      </div>
+    </div>
+
+    <div class="tools">
+
+      <article class="tool">
+        <div class="tool-icon">Pr</div>
+        <div>
+          <h3>Adobe Premiere Pro</h3>
+          <p>Editing, pacing, cuts, audio, subtitles and final video structure.</p>
+        </div>
+      </article>
+
+      <article class="tool">
+        <div class="tool-icon">Ae</div>
+        <div>
+          <h3>Adobe After Effects</h3>
+          <p>Motion graphics, effects, visual polish and dynamic video elements.</p>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+
+    <article class="about-card">
+      <p class="kicker">About</p>
+      <h2>About Me.</h2>
+
+      <p>
+        I’m Younes, a freelance video editor from Morocco. I specialize in
+        Reels, Vlogs, Gaming videos, YouTube content and all types of video editing.
+      </p>
+
+      <p>
+        My editing style focuses on clean cuts, good pacing, sound design,
+        subtitles, transitions and engaging storytelling.
+      </p>
+
+      <div class="language-lines">
+        <span lang="ar" dir="rtl">
+          أنا يونس، مونتير فيديو من المغرب، أشتغل على الريلز، الفلوغات، فيديوهات الألعاب ومحتوى اليوتيوب.
+        </span>
+
+        <span lang="fr">
+          Je suis Younes, monteur vidéo freelance du Maroc, spécialisé en Reels, Vlogs, Gaming et contenu YouTube.
+        </span>
+      </div>
+    </article>
+
+    <article class="about-card availability">
+      <p class="kicker">Now booking</p>
+      <h2>Available for Freelance Projects.</h2>
+      <p>
+        I’m currently available for freelance video editing projects.
+        Contact me if you need professional editing for your videos.
+      </p>
+
+      <a class="btn" href="https://wa.me/212702695638" target="_blank">
+        Contact on WhatsApp →
+      </a>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <p class="kicker">Contact</p>
+      <h2>Let's Create Something That Hits.</h2>
+
+      <p>
+        For freelance projects, collaborations or video editing work,
+        contact me here:
+      </p>
+
+      <div class="contact-buttons">
+
+        <a class="btn btn-primary"
+           href="https://wa.me/212702695638"
+           target="_blank">
+          WhatsApp →
+        </a>
+
+        <a class="btn btn-secondary"
+           href="https://www.instagram.com/yns.editor/"
+           target="_blank">
+          Instagram →
+        </a>
+
+        <a class="btn btn-secondary"
+           href="mailto:youneseditor1@gmail.com">
+          youneseditor1@gmail.com
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+
+<footer>
+  <div class="container">
+    <strong>Younes | Video Editor</strong>
+    <div>Reels • Vlogs • Gaming • YouTube • All Types of Video Editing</div>
+    <div>Available for freelance projects</div>
+  </div>
+</footer>
+
+
+<script>
+const toggle = document.querySelector(".menu-toggle");
+const links = document.querySelector(".nav-links");
+
+toggle.addEventListener("click", () => {
+  links.classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    links.classList.remove("open");
+  });
+});
+</script>
+
+</body>
+</html>
